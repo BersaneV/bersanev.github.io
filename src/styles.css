@@ -200,3 +200,24 @@ summary {
 .second {
   margin-top: 56px;
 }
+.models {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 20px;
+}
+.models div {
+  padding: 18px 0;
+  border-block: 1px solid #365166;
+  color: #bdd1e6;
+}
+.models strong {
+  color: white;
+}
+.models b {
+  display: block;
+  font-size: 38px;
+  color: #68ebcf;
+}
+.models small {
+  font-size: 18px;
+}

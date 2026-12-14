@@ -15,6 +15,33 @@ class Profile {
     return this.en() ? en : pt;
   }
   git = "https://github.com/BersaneV/";
+  models = [
+    {
+      name: "Qwen3",
+      results: [
+        { mode: "Vector", hits: 51, top: 51, no: 10, ms: 19.92 },
+        { mode: "Hybrid", hits: 53, top: 53, no: 10, ms: 20.88 },
+        { mode: "HybridReranked", hits: 53, top: 53, no: 10, ms: 20.34 },
+      ],
+    },
+    {
+      name: "MXBAI",
+      results: [
+        { mode: "Vector", hits: 45, top: 49, no: 10, ms: 36.26 },
+        { mode: "Hybrid", hits: 51, top: 51, no: 10, ms: 38.5 },
+        { mode: "HybridReranked", hits: 51, top: 51, no: 10, ms: 37.97 },
+      ],
+    },
+    {
+      name: "Local",
+      results: [
+        { mode: "Vector", hits: 39, top: 40, no: 10, ms: 2.39 },
+        { mode: "Hybrid", hits: 51, top: 53, no: 9, ms: 4.31 },
+        { mode: "HybridReranked", hits: 51, top: 53, no: 9, ms: 4.84 },
+      ],
+    },
+  ];
+  selected = signal(this.models[0]);
   runs = [
     { size: 400, hits: 73, refusals: 14, rank: 0.91 },
     { size: 800, hits: 71, refusals: 19, rank: 0.87 },
@@ -84,18 +111,18 @@ class Profile {
       repo: "genai-docs-assistant",
       img: "rag.png",
       stack: ".NET 8 · Angular · Ollama",
-      pt: "Avaliei a busca com oito documentos e 36 perguntas. Em 20 das 24 perguntas respondíveis, a fonte esperada apareceu entre os quatro primeiros resultados offline.",
-      en: "I evaluated retrieval with eight documents and 36 questions. Offline search placed the expected source in the top four for 20 of 24 answerable questions.",
-      ref: "docs/EVALUATION.md",
+      pt: "Implementei busca híbrida e reordenação por diversidade em um assistente de documentos com 260 testes automatizados. Com Qwen3, a fonte esperada ficou em primeiro em 53 de 54 perguntas com resposta. A busca recusou as dez perguntas fora do escopo.",
+      en: "I implemented hybrid retrieval and diversity reranking in a document assistant with 260 automated tests. With Qwen3, the expected source ranked first on 53 of 54 answerable questions. Retrieval abstained on all ten unrelated questions.",
+      ref: "data/extended/RETRIEVAL.md",
     },
     {
       title: "Harmony",
       repo: "Harmony",
       img: "harmony.png",
       stack: "Rust · Tauri · React · WebRTC",
-      pt: "Em oito VMs Windows, os sete espectadores receberam vídeo em 720p a cerca de 29 FPS. Os testes de 1080p60 e 1440p60 ficaram abaixo da meta.",
-      en: "Across eight Windows VMs, seven viewers received 720p video at about 29 FPS. The 1080p60 and 1440p60 trials missed their targets.",
-      ref: "docs/EXE-WAN-0.4.2.md",
+      pt: "Desenvolvi chat, voz e compartilhamento de tela. Na CI Linux com oito clientes e mídia gerada, os sete espectadores exibiram 13,53 a 15,00 FPS em 720p, sem congelamentos. A compilação, instalação e remoção do cliente Windows passaram em uma etapa separada.",
+      en: "I built chat, voice and screen sharing. In Linux CI with eight clients and generated media, seven viewers displayed 13.53–15.00 FPS at 720p without freezes. The Windows build, installation and removal passed in a separate job.",
+      ref: "docs/CAPACITY-PROFILES.md",
     },
   ];
 }

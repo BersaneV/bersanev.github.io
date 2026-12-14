@@ -30,7 +30,7 @@
   <section id="work">
     <small>01 / {{tr('PROJETOS INDEPENDENTES','INDEPENDENT PROJECTS')}}</small>
     @for(p of projects;track p.repo){
-    <article>
+    <article [id]="p.repo.toLowerCase()">
       <a [href]="git+p.repo"><img [src]="p.img" [alt]="p.title" /></a>
       <div>
         <small>{{p.stack}}</small>
@@ -57,13 +57,93 @@
         muted
       ></video>
     </details>
-    }}
+    } @if(p.repo==='Harmony'){
+    <details>
+      <summary>
+        {{tr('Assistir ao vídeo de 60 segundos · ensaios anteriores em VMs
+        Windows','Watch the 60-second overview · earlier Windows VM trials')}}
+      </summary>
+      <video
+        controls
+        preload="none"
+        poster="harmony.png"
+        src="harmony-demo.mp4"
+        playsinline
+        muted
+      ></video>
+      <p>
+        {{tr('O vídeo usa capturas da versão 0.4.2 e medições da 0.4.10. A meta
+        de 720p30 passou nas VMs. As de 1080p60 e 1440p60 ficaram abaixo do
+        alvo.','The video uses 0.4.2 screenshots and 0.4.10 measurements. The
+        VMs passed 720p30 but missed the 1080p60 and 1440p60 targets.')}}
+      </p>
+    </details>
+    <p>
+      {{tr('No Mac, o ensaio de 720p15 com dispositivos simulados passou em 391
+      verificações. Com oito processos e áudio gerado via WebAudio, os dois
+      limites de bitrate testados tiveram falhas de áudio.','On macOS, the
+      simulated-device trial passed 391 checks at 720p15. With eight processes
+      generating audio via WebAudio, both tested bitrate limits had audio
+      failures.')}}
+    </p>
+    <a [href]="git+'Harmony/actions/runs/49347332172'"
+      >{{tr('Ver execução Linux e Windows','Inspect Linux and Windows CI')}}
+      ↗</a
+    >
+    } }
   </section>
   <section id="lab">
     <small
       >{{tr('LABORATÓRIO / RESULTADOS LOCAIS','LAB / LOCAL RESULTS')}}</small
     >
     <h2>
+      {{tr('Qual busca encontra a fonte certa?', 'Which search finds the right
+      source?')}}
+    </h2>
+    <p>
+      {{tr('Calibrei os limites com 36 perguntas e avaliei outras 64 sobre dez
+      documentos. Escolha um modelo para comparar os três métodos. O p95 mede a
+      busca local e exclui a geração da resposta.', 'I tuned thresholds on 36
+      questions and evaluated another 64 across ten documents. Select an
+      embedding model to compare the three methods. Local p95 measures retrieval
+      and excludes answer generation.')}}
+    </p>
+    <div class="toggle">
+      @for(m of models;track m.name){<button
+        [attr.aria-pressed]="selected()===m"
+        (click)="selected.set(m)"
+      >
+        {{m.name}}</button
+      >}
+    </div>
+    <div class="models" aria-live="polite">
+      @for(r of selected().results;track r.mode){
+      <div>
+        <strong
+          >{{r.mode==='Vector'?tr('Vetorial','Vector'):r.mode==='Hybrid'?tr('Híbrida','Hybrid'):tr('Híbrida
+          + diversidade','Hybrid + diversity')}}</strong
+        >
+        <b>{{r.hits}}<small> / 54</small></b
+        >{{tr('Fonte em primeiro','Source ranked first')}}<br />Top 4 ·
+        {{r.top}}/54<br />{{tr('Recusas corretas','Correct abstentions')}} ·
+        {{r.no}}/10<br />p95 · {{en()?r.ms:r.ms.toString().replace('.',',')}} ms
+      </div>
+      }
+    </div>
+    <p>
+      {{tr('A reordenação por diversidade não aumentou os acertos nesta amostra.
+      Em um recorte de 12 perguntas, o Granite apresentou o fato esperado e
+      citou a fonte correta em 11. A busca não recuperou o trecho sobre o prazo
+      de empréstimo.','Diversity reranking did not increase hits in this sample.
+      On a 12-question subset, Granite included the expected fact and cited the
+      correct source in 11 cases. Retrieval missed the passage about the loan
+      period.')}}
+    </p>
+    <a
+      [href]="git+'genai-docs-assistant/blob/main/data/extended/citations.json'"
+      >{{tr('Conferir respostas e fontes','Inspect answers and sources')}} ↗</a
+    >
+    <h2 class="second">
       {{tr('Que tamanho de trecho funciona melhor?', 'Which chunk size works
       best?')}}
     </h2>
