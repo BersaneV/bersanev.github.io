@@ -1,9 +1,17 @@
+<a class="skip" [href]="link(page+'/','#main')"
+  >{{tr('Ir ao conteúdo','Skip to content')}}</a
+>
 <header>
-  <a href="#" class="mark">VB<span>.</span></a>
+  <a [href]="link('/')" class="mark" aria-label="Victor Bersane Jasaitis"
+    >VB<span>.</span></a
+  >
   <nav>
-    <a href="#work">{{tr('Projetos','Projects')}}</a
-    ><a href="#about">{{tr('Trajetória','Experience')}}</a
-    ><button
+    <a [href]="link('/','#work')">{{tr('Projetos','Projects')}}</a>
+    <a [href]="link('/playground/')">Playground</a>
+    <a [href]="link('/research/')">{{tr('Pesquisa','Research')}}</a>
+    <a [href]="link('/engineering/')">{{tr('Engenharia','Engineering')}}</a>
+    <a [href]="link('/articles/')">{{tr('Artigos','Articles')}}</a>
+    <button
       (click)="lang(!en())"
       [attr.aria-label]="tr('Read in English','Ler em português')"
     >
@@ -11,7 +19,8 @@
     </button>
   </nav>
 </header>
-<main>
+<main id="main">
+  @if(isHome){
   <section class="hero">
     <small>SOFTWARE ENGINEER / SÃO PAULO, BR</small>
     <h1>Victor Bersane<br />Jasaitis<span>.</span></h1>
@@ -23,19 +32,27 @@
       In my independent work, I build and evaluate multi-agent systems and
       generative AI applications.')}}
     </p>
-    <a class="cta" href="#work"
+    <a class="cta" [href]="link('/','#work')"
       >{{tr('Explorar projetos','Explore projects')}} ↓</a
-    ><a [href]="git">GitHub ↗</a>
+    ><a class="lab-link" [href]="link('/playground/')"
+      >{{tr('Testar o playground','Try the playground')}} →</a
+    >
+    <a [href]="contact">{{tr('Contato','Contact')}} ↗</a>
   </section>
   <section id="work">
     <small>01 / {{tr('PROJETOS INDEPENDENTES','INDEPENDENT PROJECTS')}}</small>
     @for(p of projects;track p.repo){
     <article [id]="p.repo.toLowerCase()">
-      <a [href]="git+p.repo"><img [src]="p.img" [alt]="p.title" /></a>
+      <a [href]="link('/projects/'+p.repo.toLowerCase()+'/')"
+        ><img [src]="p.img" [alt]="p.title"
+      /></a>
       <div>
         <small>{{p.stack}}</small>
         <h2>{{p.title}}</h2>
         <p>{{tr(p.pt,p.en)}}</p>
+        <a [href]="link('/projects/'+p.repo.toLowerCase()+'/')"
+          >{{tr('Estudo de caso','Case study')}} →</a
+        >
         <a [href]="git+p.repo">{{tr('Código','Code')}} ↗</a
         ><a [href]="git+p.repo+'/blob/main/'+p.ref"
           >{{tr('Resultados','Results')}} ↗</a
@@ -92,6 +109,9 @@
     >
     } }
   </section>
+  } @if(isHome||page==='/research'){ @if(!isHome){
+  <h1 class="pageTitle">{{tr('Pesquisa aplicada','Applied research')}}</h1>
+  }
   <section id="lab">
     <small
       >{{tr('LABORATÓRIO / RESULTADOS LOCAIS','LAB / LOCAL RESULTS')}}</small
@@ -207,9 +227,33 @@
       >{{tr('Ver execuções','Inspect runs')}} ↗</a
     >
   </section>
+  } @if(isHome){
   <section id="about">
     <small>02 / {{tr('TRAJETÓRIA','EXPERIENCE')}}</small>
-    <h2>Alest Consultoria</h2>
+    <h2>{{tr('Minha trajetória','My experience')}}</h2>
+    <ol class="timeline">
+      <li>
+        <time>2025</time>{{tr('Início da graduação em Engenharia de
+        Software','Started my software engineering degree')}}
+      </li>
+      <li>
+        <time>02 / 2026</time>{{tr('Estágio em desenvolvimento na
+        Alest','Development internship at Alest')}}
+      </li>
+      <li>
+        <time>06 / 2026</time>{{tr('Promoção a Desenvolvedor Full
+        Stack','Promoted to Full-Stack Developer')}}
+      </li>
+      <li>
+        <time>10–11 / 2026</time>Google Cloud Generative AI Leader · AWS
+        Generative AI Developer – Professional
+      </li>
+      <li>
+        <time>2026</time>{{tr('Projetos independentes em WebRTC, RAG e sistemas
+        multiagentes','Independent projects in WebRTC, RAG and multi-agent
+        systems')}}
+      </li>
+    </ol>
     <p>
       {{tr('Entrei como estagiário em fevereiro de 2026 e fui promovido a
       Desenvolvedor Full Stack em junho. Trabalho com C#/.NET, Angular e Oracle.
@@ -239,19 +283,280 @@
       >
     </p>
   </section>
+  } @if(isHome||page==='/articles'){
   <section>
     <small>04 / {{tr('NOTAS DE ENGENHARIA','ENGINEERING NOTES')}}</small>
+    @if(isHome){
     <h2>{{tr('Decisões e experimentos','Decisions and experiments')}}</h2>
-    @for(note of notes;track note[0]){
-    <details>
+    }@else{
+    <h1 class="pageTitle">{{tr('Artigos técnicos','Engineering articles')}}</h1>
+    } @for(note of notes;track note[0]){
+    <details [open]="!isHome">
       <summary>{{tr(note[0],note[1])}}</summary>
       <p>{{tr(note[2],note[3])}}</p>
-      <a [href]="git+note[4]">{{tr('Ver evidência','View evidence')}} ↗</a>
+      @if(!isHome){
+      <p>{{text(lessons[$index])}}</p>
+      } <a [href]="git+note[4]">{{tr('Ver evidência','View evidence')}} ↗</a>
     </details>
-    }
+    } @if(isHome){<a [href]="link('/articles/')"
+      >{{tr('Ler todos os artigos','Read all articles')}} →</a
+    >}
   </section>
+  } @if(current;as c){
+  <section class="study">
+    <small>{{tr('ESTUDO DE CASO','CASE STUDY')}} / {{project.title}}</small>
+    <h1 class="pageTitle">{{text(c.title)}}</h1>
+    <p>{{text(c.problem)}}</p>
+    <div class="models">
+      @for(metric of c.stats;track $index){
+      <div>
+        <b>{{en()?metric:metric.replace('.',',')}}</b>{{text(c.labels[$index])}}
+      </div>
+      }
+    </div>
+    <article>
+      <img [src]="project.img" [alt]="project.title" />
+      <div>
+        <small>{{project.stack}}</small>
+        <h2>{{tr('Minha contribuição','What I built')}}</h2>
+        <p>{{text(c.build)}}</p>
+        <a [href]="git+project.repo">{{tr('Código','Source')}} ↗</a
+        ><a [href]="git+project.repo+'/blob/main/'+project.ref"
+          >{{tr('Evidências','Evidence')}} ↗</a
+        >
+      </div>
+    </article>
+    <h2>{{tr('Arquitetura em quatro etapas','Architecture in four steps')}}</h2>
+    <div class="stages">
+      @for(stage of c.steps;track stage[0]){<button
+        [attr.aria-pressed]="step()===$index"
+        (click)="step.set($index)"
+      >
+        0{{$index+1}} · {{text(stage)}}</button
+      >}
+    </div>
+    <p class="explain" aria-live="polite">
+      {{tr(c.steps[step()][2],c.steps[step()][3])}}
+    </p>
+    <div class="columns">
+      <div>
+        <h3>{{tr('Decisão e resultado','Decision and outcome')}}</h3>
+        <p>{{text(c.choice)}}</p>
+      </div>
+      <div>
+        <h3>{{tr('Limite e próximo teste','Limit and next test')}}</h3>
+        <p>{{text(c.limits)}}</p>
+      </div>
+    </div>
+    @if(c.slug==='enterprise-genai-gateway'){
+    <h3>
+      {{tr('Cache e consumo em desenvolvimento','Cache and token use in
+      development')}}
+    </h3>
+    <p>
+      {{tr('Em uma medição local da etapa 5b, uma pergunta consumiu 827 tokens
+      de entrada e 109 de saída em 2,44 s. A repetição exata levou 0,06 s e a
+      paráfrase, 0,09 s. São observações individuais, sem garantia de desempenho
+      em produção.','In a local slice 5b run, one question used 827 input and
+      109 output tokens in 2.44 s. An exact repeat took 0.06 s and a paraphrase
+      took 0.09 s. These are individual observations, not production
+      guarantees.')}}
+    </p>
+    <a
+      [href]="git+'enterprise-genai-gateway/blob/f58a48493ff4ae378f6025b634d4389058f84126/evals/reports/slice-05b/cache-demo.md'"
+      >{{tr('Evidências da branch 5b','Evidence on branch 5b')}} ↗</a
+    >
+    <video
+      controls
+      playsinline
+      preload="none"
+      poster="review-flow.png"
+      src="review-demo.mp4"
+    ></video>
+    <p>
+      {{tr('Capturas da interface com API simulada. Tempos medidos separadamente
+      com Ollama.','Screenshots use a simulated API. Timings were measured
+      separately with Ollama.')}}
+    </p>
+    } @if(c.slug==='harmony'){
+    <video
+      controls
+      playsinline
+      preload="none"
+      poster="harmony.png"
+      src="harmony-demo.mp4"
+    ></video>
+    <p>
+      {{tr('Vídeo histórico das versões 0.4.2 e 0.4.10 em VMs Windows. Para
+      0.4.13, a verificação de mídia rodou no Linux e a do instalador no
+      Windows.','Historical Windows VM footage from 0.4.2 and 0.4.10. For 0.4.13
+      the media test ran on Linux and the installer test on Windows.')}}
+    </p>
+    <a [href]="git+'Harmony/actions/runs/49347332172'"
+      >{{tr('Ver a execução','Inspect CI')}} ↗</a
+    >
+    }@else{<a
+      class="cta"
+      [href]="link('/playground/',c.slug==='enterprise-genai-gateway'?'#approval':'')"
+      >{{tr('Experimentar no playground','Try in the playground')}} →</a
+    >}
+  </section>
+  } @if(page==='/engineering'){
+  <section>
+    <small>ENGINEERING / 01–03</small>
+    <h1 class="pageTitle">
+      {{tr('Decisões de arquitetura','Architecture decisions')}}
+    </h1>
+    @for(c of studies;track c.slug){
+    <h2>{{projects[$index].title}}</h2>
+    <p>{{text(c.choice)}}</p>
+    <a [href]="link('/projects/'+c.slug+'/')">{{text(c.title)}} →</a>}
+  </section>
+  } @if(page==='/playground'){
+  <section class="play">
+    <small
+      >{{tr('IA APLICADA / REPRODUÇÃO LOCAL','APPLIED AI / OFFLINE
+      REPLAY')}}</small
+    >
+    <h1 class="pageTitle">AI Playground<span>.</span></h1>
+    <p>
+      {{tr('Explore 22 perguntas de teste. A busca e as respostas foram gravadas
+      com documentos fictícios em inglês. Nenhum texto é enviado a um
+      modelo.','Explore 22 test questions. Retrieval and answers were recorded
+      on fictional English documents. No text is sent to a model.')}}
+    </p>
+    <div class="toggle">
+      @for(k of [0,7,12];track k){<button
+        [attr.aria-pressed]="q()===k"
+        (click)="q.set(k)"
+      >
+        {{k===0?tr('Fonte encontrada','Source found'):k===7?tr('Recusa
+        indevida','Missed answer'):tr('Fora do escopo','Out of scope')}}</button
+      >}
+    </div>
+    <label for="q">{{tr('Pergunta','Question')}}</label>
+    <select id="q" [value]="q()" (change)="q.set(+$any($event.target).value)">
+      @for(item of cases;track item.no){
+      <option [value]="$index">{{item.no}} · {{tr(item.pt,item.en)}}</option>
+      }
+    </select>
+    @if(!en()){
+    <p lang="en">{{replay.en}}</p>
+    }
+    <div class="columns">
+      <div>
+        <h3>01 · Embedding</h3>
+        <div class="toggle">
+          @for(item of ['Local','Qwen3','MXBAI'];track item){<button
+            [attr.aria-pressed]="model()===$index"
+            (click)="model.set($index)"
+          >
+            {{item}}</button
+          >}
+        </div>
+      </div>
+      <div>
+        <h3>02 · {{tr('Método','Method')}}</h3>
+        <div class="toggle">
+          <button [attr.aria-pressed]="!hybrid()" (click)="hybrid.set(false)">
+            {{tr('Vetorial','Vector')}}</button
+          ><button [attr.aria-pressed]="hybrid()" (click)="hybrid.set(true)">
+            {{tr('Híbrida','Hybrid')}}
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="columns" aria-live="polite">
+      <div class="sheet">
+        <small>03 / {{tr('TRECHOS','PASSAGES')}}</small>
+        <h2>{{accepted.length}} / 4 {{tr('acima do corte','above cutoff')}}</h2>
+        <p>
+          {{hybrid()?tr('75% cosseno + 25% cobertura lexical.','75% cosine + 25%
+          lexical coverage.'):tr('Similaridade de cosseno.','Cosine
+          similarity.')}} {{tr('Corte estrito','Strict cutoff')}} &gt;
+          {{ranking.threshold}}.
+        </p>
+        @for(h of ranking.hits;track h.id){
+        <details [open]="$first">
+          <summary>
+            {{h.ok?'✓':'–'}} {{chunks[h.id][0]}} · {{h.score.toFixed(3)}}
+          </summary>
+          <p lang="en">{{chunks[h.id][1]}}</p>
+        </details>
+        }
+      </div>
+      <div class="sheet">
+        <small>04 / {{tr('RESPOSTA GRAVADA','RECORDED ANSWER')}}</small>
+        <h2>Granite 4 3B</h2>
+        @if(model()===1 && hybrid()){
+        <blockquote lang="en">{{replay.answer}}</blockquote>
+        @for(source of replay.sources;track $index){
+        <p>[{{$index+1}}] {{source}}</p>
+        }
+        <p>
+          {{replay.seconds}} s · {{q()===7?tr('A biblioteca prevê 21 dias. O
+          trecho ficou abaixo do corte.','The library allows 21 days. The
+          passage missed the cutoff.'):q()>=12?tr('Recusa esperada.','Expected
+          abstention.'):tr('O fato e a fonte esperados foram
+          encontrados.','Expected fact and source found.')}}
+        </p>
+        }@else{
+        <p>
+          {{tr('Esta combinação tem dados de busca. A geração foi gravada apenas
+          com Qwen3 e busca híbrida.','Only retrieval was recorded for this
+          combination. Generation was recorded only for Qwen3 hybrid.')}}
+        </p>
+        <button (click)="model.set(1);hybrid.set(true)">
+          {{tr('Abrir resposta Qwen3 híbrida','Show Qwen3 hybrid answer')}}</button
+        >}
+        <a
+          [href]="git+'genai-docs-assistant/blob/main/data/extended/citations.json'"
+          >{{tr('Dados da execução','Run data')}} ↗</a
+        >
+      </div>
+    </div>
+    <a [href]="link('/research/')"
+      >{{tr('Comparar os nove resultados agregados','Compare all nine aggregate
+      results')}} →</a
+    >
+  </section>
+  <section id="approval">
+    <small>GATEWAY / {{tr('SIMULAÇÃO','SIMULATION')}}</small>
+    <h2>{{tr('Você abriria este chamado?', 'Would you open this ticket?')}}</h2>
+    <p>
+      {{tr('Um agente propõe revisar a política de senhas, mas encontrou uma
+      norma de revisão de acesso. A fonte sustenta a recomendação? Simule uma
+      decisão. Nenhum chamado real será criado.','An agent proposes a password
+      policy review but retrieved an access review standard. Does the source
+      support the finding? Simulate a decision. No real ticket will be
+      created.')}}
+    </p>
+    <div class="toggle">
+      <button [disabled]="decision()!==0" (click)="decision.set(1)">
+        {{tr('Aprovar','Approve')}}</button
+      ><button [disabled]="decision()!==0" (click)="decision.set(2)">
+        {{tr('Recusar','Decline')}}</button
+      ><button (click)="decision.set(0)">{{tr('Reiniciar','Reset')}}</button>
+    </div>
+    <p class="explain" aria-live="polite">
+      {{decision()===0?tr('Aguardando revisão humana.','Waiting for human
+      review.'):decision()===1?tr('Simulação: um chamado criado. A evidência
+      ainda é insuficiente. Aprovar a ação não valida a conclusão.','Simulation:
+      one ticket created. Evidence is still insufficient. Approval does not
+      validate the finding.'):tr('Simulação: nenhum chamado criado. Peça a
+      política correta antes de decidir.','Simulation: no ticket created.
+      Request the correct policy before deciding.')}}
+    </p>
+    <a
+      [href]="git+'enterprise-genai-gateway/blob/main/evals/reports/slice-04/demo-transcript.md'"
+      >{{tr('Ver transcrição original','Read the original transcript')}} ↗</a
+    >
+  </section>
+  }
+  <footer>
+    <strong>Victor Bersane Jasaitis</strong><a [href]="git">GitHub ↗</a
+    ><a [href]="contact"
+      >{{tr('Falar comigo no LinkedIn','Contact me on LinkedIn')}} ↗</a
+    >
+  </footer>
 </main>
-<footer>
-  Victor Bersane Jasaitis
-  <a href="https://www.linkedin.com/in/victor-bersane/">LinkedIn ↗</a>
-</footer>

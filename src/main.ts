@@ -1,15 +1,61 @@
+import { cases, chunks } from "./replays";
+import { studies } from "./studies";
 import { Component, signal } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
 @Component({ selector: "app-root", templateUrl: "./profile.html" })
 class Profile {
-  en = signal(location.search === "?lang=en");
+  page = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "");
+  en = signal(new URLSearchParams(location.search).get("lang") === "en");
+  studies = studies;
+  current = studies.find((x) => this.page === "/projects/" + x.slug);
+  step = signal(0);
+  cases = cases;
+  chunks = chunks;
+  q = signal(0);
+  model = signal(1);
+  hybrid = signal(true);
+  decision = signal(0);
+  get replay() {
+    return this.cases[this.q()];
+  }
+  get ranking() {
+    return this.replay.variants[this.model() * 2 + Number(this.hybrid())];
+  }
+  get accepted() {
+    return this.ranking.hits.filter((h) => h.ok);
+  }
+  text(a: string[]) {
+    return a[this.en() ? 1 : 0];
+  }
+  link(path: string, hash = "") {
+    return path + (this.en() ? "?lang=en" : "") + hash;
+  }
+  contact = "https://www.linkedin.com/in/victor-bersane/";
+  get project() {
+    return this.projects[studies.indexOf(this.current!)];
+  }
+  get isHome() {
+    return this.page === "";
+  }
   constructor() {
     this.lang(this.en());
+    if (location.hash)
+      requestAnimationFrame(() =>
+        document.getElementById(location.hash.slice(1))?.scrollIntoView(),
+      );
   }
   lang(v: boolean) {
     this.en.set(v);
     document.documentElement.lang = v ? "en" : "pt-BR";
-    history.replaceState(null, "", (v ? "/?lang=en" : "/") + location.hash);
+    const title = this.current
+      ? this.text(this.current.title)
+      : this.page.slice(1) || "Full Stack .NET & Applied AI";
+    document.title = title + " | Victor Bersane Jasaitis";
+    history.replaceState(
+      null,
+      "",
+      location.pathname + (v ? "?lang=en" : "") + location.hash,
+    );
   }
   tr(pt: string, en: string) {
     return this.en() ? en : pt;
@@ -51,6 +97,32 @@ class Profile {
   flows = [
     { count: 3, total: 3, time: 102.4, tickets: 3 },
     { count: 3, total: 3, time: 98.7, tickets: 0 },
+  ];
+  lessons = [
+    [
+      "Um controle negativo útil altera uma regra por vez. Se a suíte falha por configuração, ainda falta demonstrar que a asserção detectou a mudança.",
+      "Change one rule per negative control. A setup failure does not demonstrate that the assertion caught the change.",
+    ],
+    [
+      "Mantenho a sobreposição fixa em 120 caracteres. Ao comparar estratégias, conto recusas separadamente dos acertos e verifico os casos que mudaram de categoria.",
+      "I keep overlap fixed at 120 characters. I count abstentions separately and inspect the cases that changed categories.",
+    ],
+    [
+      "Se o usuário recusa, verifico também o estado persistido. Um texto de confirmação sozinho não comprova o efeito de uma ferramenta.",
+      "When a user declines, I check persistent state too. A confirmation message alone cannot prove the effect of a tool.",
+    ],
+    [
+      "Na rodada de Linux, um receptor anterior ficou abaixo do mínimo de 12 FPS. Comparar cada receptor separadamente evitou esconder o problema na média.",
+      "In a previous Linux run one viewer fell below the 12 FPS floor. Looking at each viewer kept that failure from disappearing into the mean.",
+    ],
+    [
+      "O caso 86 do assistente RAG mostra a falha oposta. A resposta estava na biblioteca, mas o filtro descartou o trecho antes da geração.",
+      "Case 86 in the RAG assistant shows the opposite failure. The answer was in the library, but the cutoff excluded the passage before generation.",
+    ],
+    [
+      "Uma chamada com falha entra na taxa de erros. A média de latência considera os sucessos. Uso os dois sinais para evitar favorecer um modelo rápido que falha com frequência.",
+      "Failures count towards the error rate. Average latency covers successes. I use both signals to avoid favouring a fast model that often fails.",
+    ],
   ];
   notes = [
     [
