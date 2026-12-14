@@ -59,6 +59,74 @@
     </details>
     }}
   </section>
+  <section id="lab">
+    <small
+      >{{tr('LABORATÓRIO / RESULTADOS LOCAIS','LAB / LOCAL RESULTS')}}</small
+    >
+    <h2>
+      {{tr('Que tamanho de trecho funciona melhor?', 'Which chunk size works
+      best?')}}
+    </h2>
+    <p>
+      {{tr('Selecione o limite de caracteres. Mantive dez documentos, 100
+      perguntas e sobreposição de 120 caracteres na busca lexical
+      offline.','Select the character limit. All offline lexical runs use ten
+      documents, 100 questions and a 120-character overlap.')}}
+    </p>
+    <div class="toggle">
+      @for(run of runs;track run.size){<button
+        [attr.aria-pressed]="choice()===run"
+        (click)="choice.set(run)"
+      >
+        {{run.size}}</button
+      >}
+    </div>
+    <div aria-live="polite" class="meters">
+      <label
+        >{{tr('Fonte entre as quatro primeiras','Source in the top four')}} ·
+        {{choice().hits}} / 78<progress
+          [value]="choice().hits"
+          max="78"
+        ></progress
+      ></label>
+      <label
+        >{{tr('Recusas corretas','Correct refusals')}} · {{choice().refusals}} /
+        22<progress [value]="choice().refusals" max="22"></progress
+      ></label>
+      <span>MRR · {{choice().rank}}</span>
+    </div>
+    <p>
+      {{tr('Os trechos menores encontraram mais fontes, mas causaram mais
+      respostas fora do escopo. O conjunto foi elaborado para este
+      projeto.','Shorter chunks found more sources but produced more off-topic
+      answers. The dataset was authored for this project.')}}
+    </p>
+    <a [href]="git+'genai-docs-assistant/tree/main/data/extended'"
+      >{{tr('Dados e método','Data and method')}} ↗</a
+    >
+    <h2 class="second">
+      {{tr('Quando o agente precisa parar','When an agent must pause')}}
+    </h2>
+    <p>
+      {{tr('Tempo médio do fluxo completo com Ollama em ambiente local. As seis
+      execuções medem o efeito da decisão, sem avaliar a correção do
+      parecer.','Mean duration of the full workflow with Ollama locally. Six
+      trials measure the effect of the decision, not the correctness of the
+      finding.')}}
+    </p>
+    @for(f of flows;track $index){
+    <p>
+      <strong
+        >{{$first?tr('Aprovar','Approve'):tr('Recusar','Decline')}}</strong
+      >
+      · {{f.count}}/{{f.total}} {{tr('fluxos corretos','successful flows')}} ·
+      {{f.time}} s · {{f.tickets}} {{tr('chamados criados','tickets created')}}
+    </p>
+    }
+    <a [href]="git+'enterprise-genai-gateway/tree/main/evals/reports/slice-04'"
+      >{{tr('Ver execuções','Inspect runs')}} ↗</a
+    >
+  </section>
   <section id="about">
     <small>02 / {{tr('TRAJETÓRIA','EXPERIENCE')}}</small>
     <h2>Alest Consultoria</h2>

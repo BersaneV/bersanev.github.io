@@ -170,3 +170,33 @@ details {
 summary {
   line-height: 1.5;
 }
+.toggle,
+.meters {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+.toggle button {
+  min-width: 78px;
+}
+.toggle button[aria-pressed="true"] {
+  background: #68ebcf;
+  color: #081627;
+}
+.meters label {
+  flex: 1;
+  min-width: 240px;
+}
+.meters progress {
+  display: block;
+  width: 100%;
+  height: 18px;
+  accent-color: #68ebcf;
+}
+.meters label + label progress {
+  accent-color: #ffbd80;
+}
+.second {
+  margin-top: 56px;
+}

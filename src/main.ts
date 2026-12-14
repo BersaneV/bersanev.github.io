@@ -15,6 +15,16 @@ class Profile {
     return this.en() ? en : pt;
   }
   git = "https://github.com/BersaneV/";
+  runs = [
+    { size: 400, hits: 73, refusals: 14, rank: 0.91 },
+    { size: 800, hits: 71, refusals: 19, rank: 0.87 },
+    { size: 1200, hits: 66, refusals: 18, rank: 0.827 },
+  ];
+  choice = signal(this.runs[1]);
+  flows = [
+    { count: 3, total: 3, time: 102.4, tickets: 3 },
+    { count: 3, total: 3, time: 98.7, tickets: 0 },
+  ];
   notes = [
     [
       "Como reviso código de agentes",
