@@ -1,15 +1,109 @@
-<header><a href="#" class="mark">VB<span>.</span></a><nav><a href="#work">{{tr('Projetos','Projects')}}</a><a href="#about">{{tr('Trajetória','Experience')}}</a><button (click)="lang(!en())" [attr.aria-label]="tr('Read in English','Ler em português')">{{tr('EN','PT')}}</button></nav></header>
+<header>
+  <a href="#" class="mark">VB<span>.</span></a>
+  <nav>
+    <a href="#work">{{tr('Projetos','Projects')}}</a
+    ><a href="#about">{{tr('Trajetória','Experience')}}</a
+    ><button
+      (click)="lang(!en())"
+      [attr.aria-label]="tr('Read in English','Ler em português')"
+    >
+      {{tr('EN','PT')}}
+    </button>
+  </nav>
+</header>
 <main>
-<section class="hero"><small>SOFTWARE ENGINEER   /   SÃO PAULO, BR</small>
-<h1>Victor Bersane<br>Jasaitis<span>.</span></h1>
-<h2>Full Stack .NET &amp; Applied AI</h2>
-<p>{{tr('Na Alest, uso agentes para modernizar sistemas corporativos. Nos meus projetos, construo e avalio sistemas multiagentes e aplicações de IA generativa.','At Alest, I use AI agents to modernize enterprise software. In my independent work, I build and evaluate multi-agent systems and generative AI applications.')}}</p>
-<a class="cta" href="#work">{{tr('Explorar projetos','Explore projects')}} ↓</a><a [href]="git">GitHub ↗</a></section>
-<section id="work"><small>01 / {{tr('PROJETOS INDEPENDENTES','INDEPENDENT PROJECTS')}}</small>
-@for(p of projects;track p.repo){<article><a [href]="git+p.repo"><img [src]="p.img" [alt]="p.title"></a><div><small>{{p.stack}}</small><h2>{{p.title}}</h2><p>{{tr(p.pt,p.en)}}</p><a [href]="git+p.repo">{{tr('Código','Code')}} ↗</a><a [href]="git+p.repo+'/blob/main/'+p.ref">{{tr('Resultados','Results')}} ↗</a></div></article>
-@if($first){<details><summary>{{tr('Ver demonstração de 90 segundos','Watch the 90-second walkthrough')}}</summary><video controls preload="none" poster="review-flow.png" src="review-demo.mp4" playsinline muted></video></details>}}
-</section>
-<section id="about"><small>02 / {{tr('TRAJETÓRIA','EXPERIENCE')}}</small><h2>Alest Consultoria</h2><p>{{tr('Entrei como estagiário em fevereiro de 2026 e fui promovido a Desenvolvedor Full Stack em junho. Trabalho com C#/.NET, Angular e Oracle. Reviso código, valido regressões e acompanho entregas em homologação via GitOps e OCI.','I joined as an intern in February 2026 and became a Full-Stack Developer in June. I work with C#/.NET, Angular and Oracle, review code, check for regressions and follow staging deployments via GitOps and OCI.')}}</p>
-<p>{{tr('Engenharia de Software','Software Engineering')}} · Universidade São Judas Tadeu · 2025–2028 ({{tr('previsão','expected')}})</p></section>
-<section><small>03 / {{tr('CERTIFICAÇÕES','CERTIFICATIONS')}}</small><p><a href="https://www.credly.com/badges/8317d9a7-de66-4f81-9961-5993eb91a753/public_url">AWS Certified Generative AI Developer – Professional ↗</a></p><p><a href="https://www.credly.com/badges/16681c39-3d2b-41fc-8fa9-cb2e83c7ecb3/public_url">Google Cloud Generative AI Leader ↗</a></p></section>
-</main><footer>Victor Bersane Jasaitis <a href="https://www.linkedin.com/in/victor-bersane/">LinkedIn ↗</a></footer>
+  <section class="hero">
+    <small>SOFTWARE ENGINEER / SÃO PAULO, BR</small>
+    <h1>Victor Bersane<br />Jasaitis<span>.</span></h1>
+    <h2>Full Stack .NET &amp; Applied AI</h2>
+    <p>
+      {{tr('Na Alest, uso agentes para modernizar sistemas corporativos. Nos
+      meus projetos, construo e avalio sistemas multiagentes e aplicações de IA
+      generativa.','At Alest, I use AI agents to modernize enterprise software.
+      In my independent work, I build and evaluate multi-agent systems and
+      generative AI applications.')}}
+    </p>
+    <a class="cta" href="#work"
+      >{{tr('Explorar projetos','Explore projects')}} ↓</a
+    ><a [href]="git">GitHub ↗</a>
+  </section>
+  <section id="work">
+    <small>01 / {{tr('PROJETOS INDEPENDENTES','INDEPENDENT PROJECTS')}}</small>
+    @for(p of projects;track p.repo){
+    <article>
+      <a [href]="git+p.repo"><img [src]="p.img" [alt]="p.title" /></a>
+      <div>
+        <small>{{p.stack}}</small>
+        <h2>{{p.title}}</h2>
+        <p>{{tr(p.pt,p.en)}}</p>
+        <a [href]="git+p.repo">{{tr('Código','Code')}} ↗</a
+        ><a [href]="git+p.repo+'/blob/main/'+p.ref"
+          >{{tr('Resultados','Results')}} ↗</a
+        >
+      </div>
+    </article>
+    @if($first){
+    <details>
+      <summary>
+        {{tr('Ver demonstração de 90 segundos','Watch the 90-second
+        walkthrough')}}
+      </summary>
+      <video
+        controls
+        preload="none"
+        poster="review-flow.png"
+        src="review-demo.mp4"
+        playsinline
+        muted
+      ></video>
+    </details>
+    }}
+  </section>
+  <section id="about">
+    <small>02 / {{tr('TRAJETÓRIA','EXPERIENCE')}}</small>
+    <h2>Alest Consultoria</h2>
+    <p>
+      {{tr('Entrei como estagiário em fevereiro de 2026 e fui promovido a
+      Desenvolvedor Full Stack em junho. Trabalho com C#/.NET, Angular e Oracle.
+      Reviso código, valido regressões e acompanho entregas em homologação via
+      GitOps e OCI.','I joined as an intern in February 2026 and became a
+      Full-Stack Developer in June. I work with C#/.NET, Angular and Oracle,
+      review code, check for regressions and follow staging deployments via
+      GitOps and OCI.')}}
+    </p>
+    <p>
+      {{tr('Engenharia de Software','Software Engineering')}} · Universidade São
+      Judas Tadeu · 2025–2028 ({{tr('previsão','expected')}})
+    </p>
+  </section>
+  <section>
+    <small>03 / {{tr('CERTIFICAÇÕES','CERTIFICATIONS')}}</small>
+    <p>
+      <a
+        href="https://www.credly.com/badges/8317d9a7-de66-4f81-9961-5993eb91a753/public_url"
+        >AWS Certified Generative AI Developer – Professional ↗</a
+      >
+    </p>
+    <p>
+      <a
+        href="https://www.credly.com/badges/16681c39-3d2b-41fc-8fa9-cb2e83c7ecb3/public_url"
+        >Google Cloud Generative AI Leader ↗</a
+      >
+    </p>
+  </section>
+  <section>
+    <small>04 / {{tr('NOTAS DE ENGENHARIA','ENGINEERING NOTES')}}</small>
+    <h2>{{tr('Decisões e experimentos','Decisions and experiments')}}</h2>
+    @for(note of notes;track note[0]){
+    <details>
+      <summary>{{tr(note[0],note[1])}}</summary>
+      <p>{{tr(note[2],note[3])}}</p>
+      <a [href]="git+note[4]">{{tr('Ver evidência','View evidence')}} ↗</a>
+    </details>
+    }
+  </section>
+</main>
+<footer>
+  Victor Bersane Jasaitis
+  <a href="https://www.linkedin.com/in/victor-bersane/">LinkedIn ↗</a>
+</footer>
